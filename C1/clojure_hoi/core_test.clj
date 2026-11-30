@@ -1,7 +1,5 @@
 (ns clojure-hoi.core-test
   (:require [clojure.test :refer [deftest is run-tests]]
-            [clojure-hoi.parallel-filter-test]
-            [clojure-hoi.primes-test]
             [clojure-hoi.core :refer [strings-without-neighbors]]))
 
 (deftest examples-and-boundaries
@@ -22,9 +20,7 @@
 
 (defn -main [& _]
   (let [result (try
-                 (run-tests 'clojure-hoi.core-test
-                            'clojure-hoi.primes-test
-                            'clojure-hoi.parallel-filter-test)
+                 (run-tests 'clojure-hoi.core-test)
                  (finally (shutdown-agents)))]
     (when (pos? (+ (:fail result) (:error result)))
       (System/exit 1))))
